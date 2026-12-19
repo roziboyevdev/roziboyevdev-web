@@ -1,26 +1,229 @@
 @import "tailwindcss";
+@import "lenis/dist/lenis.css";
 
+/* ------------------------------------------------------------------
+   roziboyevdev — Material 3 Expressive tokens (light only)
+   Airy surfaces, vivid brand accents, pastel tints for depth
+   instead of drop shadows.
+------------------------------------------------------------------- */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: light;
+
+  --surface: #fcfaff;
+  --surface-container: #f4effe;
+  --surface-container-high: #ece5fd;
+  --on-surface: #1d1a24;
+  --on-surface-variant: #5f5a6b;
+  --outline: #e4ddf2;
+
+  --primary: #6a3de8;
+  --on-primary: #ffffff;
+  --primary-container: #e9e0ff;
+  --on-primary-container: #2a0a73;
+
+  --lime: #d4f66b;
+  --on-lime: #1e2a00;
+  --coral: #ff6b4a;
+  --on-coral: #ffffff;
+  --amber: #ffb938;
+  --on-amber: #2a1a00;
+  --ink: #1e1a2e;
+  --on-ink: #fcfaff;
+
+  /* pastel tints */
+  --tint-violet: #ede6ff;
+  --tint-lime: #f0fbcc;
+  --tint-coral: #ffe6df;
+  --tint-amber: #fff0cf;
+
+  /* M3 Expressive springs, approximated for CSS */
+  --ease-spring: linear(0, 0.009, 0.035 2.1%, 0.141 4.4%, 0.723 12.9%, 0.938 16.7%, 1.017 19.4%, 1.067, 1.099 24.3%, 1.108 26%, 1.1 27.8%, 1.077 30.1%, 1.008 35.1%, 0.98 38.3%, 0.973 41.5%, 0.982 47.7%, 1.002 56.6%, 1.004 63.7%, 1);
+  --ease-soft-spring: linear(0, 0.016, 0.063 3.5%, 0.25 7.6%, 0.534 13%, 0.784 19%, 0.931 24.6%, 1.012 30.4%, 1.042 36.2%, 1.043 41.6%, 1.025 49%, 1.006 58%, 0.998 70%, 1);
+  --ease-emphasized: cubic-bezier(0.2, 0, 0, 1);
+
+  /* Official M3 Expressive motion-scheme springs, sampled for CSS */
+  --spring-fast-spatial: linear(0, 0.103, 0.327, 0.576, 0.791, 0.947, 1.042, 1.086, 1.094, 1.081, 1.058, 1.035, 1.016, 1.003, 0.995, 0.991, 0.991, 0.993, 0.995, 0.997, 0.999, 1); /* k 800, ζ 0.6 → 380ms */
+  --spring-default-spatial: linear(0, 0.07, 0.222, 0.398, 0.563, 0.703, 0.812, 0.891, 0.946, 0.98, 1, 1.011, 1.015, 1.015, 1.013, 1.011, 1.008, 1.006, 1.004, 1.002, 1); /* k 380, ζ 0.8 → 430ms */
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-surface: var(--surface);
+  --color-surface-container: var(--surface-container);
+  --color-surface-container-high: var(--surface-container-high);
+  --color-on-surface: var(--on-surface);
+  --color-on-surface-variant: var(--on-surface-variant);
+  --color-outline: var(--outline);
+  --color-primary: var(--primary);
+  --color-on-primary: var(--on-primary);
+  --color-primary-container: var(--primary-container);
+  --color-on-primary-container: var(--on-primary-container);
+  --color-lime: var(--lime);
+  --color-on-lime: var(--on-lime);
+  --color-coral: var(--coral);
+  --color-on-coral: var(--on-coral);
+  --color-amber: var(--amber);
+  --color-on-amber: var(--on-amber);
+  --color-ink: var(--ink);
+  --color-on-ink: var(--on-ink);
+  --color-tint-violet: var(--tint-violet);
+  --color-tint-lime: var(--tint-lime);
+  --color-tint-coral: var(--tint-coral);
+  --color-tint-amber: var(--tint-amber);
+  --color-brand-violet: #6a3de8;
+
+  --font-sans: var(--font-gsf), ui-sans-serif, system-ui, sans-serif;
+
+  --ease-spring: var(--ease-spring);
+  --ease-soft-spring: var(--ease-soft-spring);
+  --ease-emphasized: var(--ease-emphasized);
+
+  --animate-spin-slow: spin 24s linear infinite;
+  --animate-spin-slower: spin 60s linear infinite;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  -webkit-tap-highlight-color: transparent;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--surface);
+  color: var(--on-surface);
+  font-variation-settings: "ROND" 100;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--lime);
+  color: var(--on-lime);
+}
+
+.display {
+  font-variation-settings: "ROND" 100;
+  letter-spacing: -0.04em;
+  line-height: 0.95;
+}
+
+/* ---------- entrance (CSS so it paints before hydration) ---------- */
+@keyframes word-rise {
+  from { transform: translate3d(0, 115%, 0) rotate(8deg); }
+  to { transform: translate3d(0, 0, 0) rotate(0); }
+}
+.word-rise {
+  animation: word-rise 1100ms var(--ease-soft-spring) var(--d, 0ms) both;
+}
+
+@keyframes pop-in {
+  from { transform: scale(0.5) rotate(-14deg); opacity: 0; }
+  to { transform: scale(1) rotate(0); opacity: 1; }
+}
+.pop-in {
+  animation: pop-in 1000ms var(--ease-spring) var(--d, 0ms) both;
+}
+
+@keyframes fade-up {
+  from { transform: translate3d(0, 24px, 0); opacity: 0; }
+  to { transform: translate3d(0, 0, 0); opacity: 1; }
+}
+.fade-up {
+  animation: fade-up 1000ms var(--ease-soft-spring) var(--d, 0ms) both;
+}
+
+/* ---------- idle motion ---------- */
+@keyframes float {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -5%; }
+}
+.float {
+  animation: float 7s ease-in-out var(--float-d, 0ms) infinite;
+}
+
+/* Pastel aura behind the hero: radial gradients drift on the compositor (no blur filter). */
+@keyframes drift-a {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(6%, 8%, 0) scale(1.12); }
+}
+@keyframes drift-b {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1.05); }
+  50% { transform: translate3d(-8%, -4%, 0) scale(0.92); }
+}
+.aura {
+  position: absolute;
+  border-radius: 9999px;
+  will-change: transform;
+  pointer-events: none;
+}
+.aura-a { animation: drift-a 16s ease-in-out infinite; }
+.aura-b { animation: drift-b 19s ease-in-out infinite; }
+
+/* M3 Expressive shape-shift on interaction */
+/* Tailwind v4 utilities use the individual rotate/scale/translate properties, so spring those too. */
+.shape-shift {
+  transition:
+    border-radius 650ms var(--ease-spring),
+    transform 650ms var(--ease-spring),
+    rotate 650ms var(--ease-spring),
+    scale 650ms var(--ease-spring),
+    translate 650ms var(--ease-spring),
+    background-color 300ms var(--ease-emphasized),
+    color 300ms var(--ease-emphasized);
+}
+
+/* Giant footer letters wave on hover */
+.wave-letter {
+  display: inline-block;
+  transition:
+    translate 700ms var(--ease-spring),
+    rotate 700ms var(--ease-spring),
+    scale 700ms var(--ease-spring),
+    color 300ms var(--ease-emphasized);
+}
+.wave-letter:hover {
+  translate: 0 -14%;
+  rotate: var(--r, -6deg);
+  scale: 1.06;
+}
+
+/* Custom cursor: the native pointer is hidden only where our labelled blob takes over. */
+.has-blob-cursor [data-cursor],
+.has-blob-cursor [data-cursor] * {
+  cursor: none;
+}
+
+/* Outline follows each element's own radius; never change the radius on focus. */
+:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 3px;
+}
+
+/* ---------- M3 Expressive button ---------- */
+.btn-m3 {
+  transition:
+    border-radius 380ms var(--spring-fast-spatial),
+    background-color 200ms var(--ease-emphasized);
+}
+/* State layer: label colour at 8% (hover) / 12% (pressed) under the label. */
+.btn-m3::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: currentColor;
+  opacity: 0;
+  transition: opacity 200ms var(--ease-emphasized);
+  pointer-events: none;
+}
+@media (hover: hover) {
+  .btn-m3:hover::before { opacity: 0.08; }
+}
+.btn-m3:focus-visible::before { opacity: 0.1; }
+.btn-m3:active::before { opacity: 0.12; }
+.btn-m3:active { transition-duration: 380ms, 100ms; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

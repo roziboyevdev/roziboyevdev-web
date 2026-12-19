@@ -1,36 +1,40 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# roziboyevdev-web
 
-## Getting Started
+Promotion website for **roziboyevdev**: mobile apps for Android & iOS, designed with Material 3 Expressive.
 
-First, run the development server:
+## Stack
+
+- Next.js 16 (App Router, Cache Components, fully static `/`)
+- Tailwind CSS v4 with M3 colour tokens in `src/app/globals.css` (light + dark via `prefers-color-scheme`)
+- [Motion](https://motion.dev) for springs, scroll-linked and pointer animations
+- Google Sans Flex (self-hosted by `next/font`, `ROND` axis for the rounded look)
+
+## Develop
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev        # http://localhost:3000
+npm run build && npm start
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Where things live
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| What | File |
+| --- | --- |
+| Site text, links, contact email, apps list | `src/lib/site.ts` |
+| M3 shape library + morphing (polar shapes, same point count) | `src/lib/shapes.ts` |
+| Auto-morphing shape | `src/components/motion/MorphShape.tsx` |
+| Page sections | `src/components/sections/*` |
+| Favicon / Apple icon / OG image | `src/app/icon.png`, `apple-icon.png`, `opengraph-image.png` |
+| Brand source files (logo, banners) | `logo/final/` |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Deploy
 
-## Learn More
+Set `SITE_URL` (e.g. `https://roziboyevdev.uz`) so Open Graph links are absolute, then deploy to Vercel or any Node host.
+To show the email button in the contact section, fill `contactEmail` in `src/lib/site.ts`.
 
-To learn more about Next.js, take a look at the following resources:
+## Performance notes
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Hero headline animates with pure CSS (paints before hydration).
+- All motion uses `transform`/`opacity` or SVG path updates of one element; shapes pause when off-screen.
+- `prefers-reduced-motion` turns morphing, parallax and CSS animations off.
