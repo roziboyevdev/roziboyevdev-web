@@ -3,7 +3,7 @@ export const site = {
   tagline: "Mobile apps for Android & iOS",
   description:
     "roziboyevdev builds clean, fast and friendly mobile apps for Android & iOS, from learning platforms to everyday tools.",
-  // Set SITE_URL in the deployment environment (e.g. https://roziboyevdev.uz).
+  // Production domain; override with SITE_URL at build time if it changes.
   url: process.env.SITE_URL ?? "https://roziboyevdev.com",
   playDeveloperUrl: "https://play.google.com/store/apps/dev?id=5368685509298527990",
   // Leave empty to hide the email button.
