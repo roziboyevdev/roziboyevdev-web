@@ -2,10 +2,8 @@ import type { CSSProperties } from "react";
 import { LogoLockup } from "@/components/brand/Brand";
 import { apps, site } from "@/lib/site";
 
-async function Year() {
-  "use cache";
-  return <>{new Date().getFullYear()}</>;
-}
+// Static export: the year is fixed at build time.
+const year = new Date().getFullYear();
 
 const tilt = [-8, 6, -5, 9, -7, 5, -9, 7, -6, 8, -5, 7];
 
@@ -73,7 +71,7 @@ export function Footer() {
       <GiantWordmark />
 
       <p className="mt-6 text-center text-sm text-on-surface-variant">
-        © <Year /> {site.name}. Made with lots of springs.
+        © {year} {site.name}. Made with lots of springs.
       </p>
     </footer>
   );

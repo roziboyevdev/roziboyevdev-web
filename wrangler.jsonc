@@ -1,0 +1,10 @@
+// Cloudflare Workers static assets: `npm run build` writes the static export to ./out,
+// then `npx wrangler deploy` uploads it. No server code runs — the site is plain files.
+{
+  "name": "roziboyevdev-web",
+  "compatibility_date": "2026-12-16",
+  "assets": {
+    "directory": "./out",
+    "not_found_handling": "404-page"
+  }
+}

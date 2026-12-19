@@ -4,7 +4,7 @@ Promotion website for **roziboyevdev**: mobile apps for Android & iOS, designed 
 
 ## Stack
 
-- Next.js 16 (App Router, Cache Components, fully static `/`)
+- Next.js 16 (App Router, static export to `out/`)
 - Tailwind CSS v4 with M3 colour tokens in `src/app/globals.css` (light + dark via `prefers-color-scheme`)
 - [Motion](https://motion.dev) for springs, scroll-linked and pointer animations
 - Google Sans Flex (self-hosted by `next/font`, `ROND` axis for the rounded look)
@@ -30,7 +30,14 @@ npm run build && npm start
 
 ## Deploy
 
-Set `SITE_URL` (e.g. `https://roziboyevdev.uz`) so Open Graph links are absolute, then deploy to Vercel or any Node host.
+The site is a **static export** (`output: "export"` in `next.config.ts`): `npm run build` writes plain files to `out/`.
+
+Cloudflare Workers Builds (project `roziboyevdev-web`, domain roziboyevdev.com):
+
+- Build command: `npm run build`
+- Deploy command: `npx wrangler deploy` — uploads `out/` as static assets per `wrangler.jsonc`
+
+Every push to `master` redeploys. Set `SITE_URL` at build time (e.g. `https://roziboyevdev.com`) so Open Graph links are absolute.
 To show the email button in the contact section, fill `contactEmail` in `src/lib/site.ts`.
 
 ## Performance notes
