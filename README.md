@@ -37,7 +37,7 @@ Cloudflare Workers Builds (project `roziboyevdev-web`, domain roziboyevdev.com):
 - Build command: `npm run build`
 - Deploy command: `npx wrangler deploy` — uploads `out/` as static assets per `wrangler.jsonc`
 
-Every push to `master` redeploys. Set `SITE_URL` at build time (e.g. `https://roziboyevdev.com`) so Open Graph links are absolute.
+Every push to `master` redeploys. Open Graph links use `https://roziboyevdev.com` (override with `SITE_URL` at build time).
 To show the email button in the contact section, fill `contactEmail` in `src/lib/site.ts`.
 
 ## Performance notes
